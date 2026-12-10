@@ -353,7 +353,7 @@ person crenet
     supper,soup,eat,food,mersenne,account,courier,sent if player account:paris:crenet and not player supper-on-account: (He sets before you a bowl of soup, a heel of bread and a cup of his worst wine.) On the good Father's account. Eat while it is hot. When you want your bed, say so. {player add has:soup 1} {player add has:loaf 1} {player set supper-on-account}
     # (answered in the person's own words rather than with "I know nothing about that")
     supper,soup,eat,food,hungry if player supper-on-account: The Father pays for one supper, not for a courier's whole life. Bread and cheese and wine I sell to anyone, Father's courier or not.
-    take,yes if recent:0.05 offered-bed and player account:paris:crenet: (You climb to a bed under the roof, the second on the left.) {sleep}
+    take,yes,stay if recent:0.05 offered-bed and player account:paris:crenet: (You climb to a bed under the roof, the second on the left.) {sleep}
     bed,room,sleep,night,rest if player account:paris:crenet and evening: Your bed is paid for tonight, by the Father: under the roof, the second on the left. Will you *take* it? {set offered-bed=now}
     bed,room,sleep,night,rest if player account:paris:crenet and night: Your bed is paid for tonight, by the Father: under the roof, the second on the left. Will you *take* it? {set offered-bed=now}
     bed,room,sleep,night,rest if player account:paris:crenet: The Father pays for a night's bed, not a nap. Come back this evening, and it is yours.

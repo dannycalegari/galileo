@@ -202,6 +202,7 @@ struct StoryStep {
     std::vector<std::string> conds;
     std::string text;
     int mark = 0;          // 1 well, -1 badly, 0 neither
+    bool wait = false;     // "step wait if": while it holds, a letter is on its way to you (People::wordDue)
     std::string key;       // in your memory, jnl:STORY:KEY is when it was first shown (the detailed journal)
 };
 struct Story {
@@ -279,6 +280,7 @@ public:
     static std::string townKey(const std::string &town);
     double journalNoted = -1e18;
     bool condsHold(const std::vector<std::string> &conds, double minutes) const;
+    bool wordDue(double minutes) const;   // a step marked "wait" in stories.txt holds: a letter is on its way
     static long dateMinutes(const std::string &date, const std::string &time);   // "1633-04-12", "10:00": game minutes
     // a check (--stats): highlighted *words* that the person saying them has no line for
     std::vector<std::string> unanswered() const;

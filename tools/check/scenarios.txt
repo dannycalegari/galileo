@@ -566,21 +566,46 @@ scenario wait-news-coarse
 end
 
 scenario inn-stay-until-word
-  about the innkeeper's second offer, "stay": the bed is kept until the letter comes; 2 sous for each night (two nights here)
+  about the innkeeper's second offer, "stay", made while a letter is on its way (here Maria Celeste's call): the bed is kept until it comes; 2 sous for each night (two nights here), said on waking
   fixture florence_landini.txt
   run KNOW:coin:french=0 MONEY:240 WALKTO:innkeeper SKIP:350 KNOW:ch1-over=1100 TALK:innkeeper SAY:bed
   expect will you *stay*?
   run SAY:stay
   expect (You pay for the first night, and settle in to wait.)
-  expect You wake to a knock at the door: word has come. A letter finds you
+  expect You wake to a knock at the door, after two nights, 4 sous: word has come. A letter finds you
   file-expect ^player money 192$
 end
 
-scenario inn-stay-no-word
-  about "stay" with no letter due: fourteen days, 14 nights paid (28 sous), and the innkeeper's remark
+scenario inn-stay-not-offered
+  about with no letter on its way the innkeeper offers one night only, and "stay" takes that one night (2 sous), not a bed kept for days
   fixture florence_landini.txt
-  run KNOW:coin:french=0 MONEY:400 WALKTO:innkeeper SKIP:350 TALK:innkeeper SAY:bed SAY:stay
-  expect Fourteen days, and no word. The innkeeper has begun to look at you.
+  run KNOW:coin:french=0 MONEY:400 WALKTO:innkeeper SKIP:350 TALK:innkeeper SAY:bed
+  expect Will you *take* it?
+  absent *stay*
+  run SAY:stay
+  expect (You pay, and climb to a bed under the roof.)
+  absent settle in to wait
+  file-expect ^player money 376$
+end
+
+scenario pomme-de-pin-stay-one-night
+  about the second evening at the Pomme de Pin, the Father's night used, no letter on its way: Crenet offers one night, and "stay" takes it for 2 sous
+  fixture paris_packet.txt
+  run KNOW:coin:french=0 MONEY:216 WALKTO:Crenet SKIP:540 TALK:Crenet SAY:bed
+  expect A bed for the night is two sous, and the sheets are nearly clean. Will you *take* it?
+  absent *stay*
+  run SAY:stay
+  expect (You pay, and climb to a bed under the roof.)
+  file-expect ^player money 192$
+end
+
+scenario inn-stay-fourteen-days
+  about "stay" while a letter is on its way that is a month off (the first hearing's): fourteen days, 14 nights paid (1 livre, 8 sous), said on waking, and the innkeeper's remark
+  fixture florence_landini.txt
+  run KNOW:coin:french=0 MONEY:400 WALKTO:innkeeper SKIP:350 KNOW:ch3-open=1100 TALK:innkeeper SAY:bed
+  expect will you *stay*?
+  run SAY:stay
+  expect Fourteen days, and no word: fourteen nights, 1 livre, 8 sous. The innkeeper has begun to look at you.
   file-expect ^player money 64$
 end
 

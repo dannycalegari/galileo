@@ -565,12 +565,16 @@ role innkeeper "the innkeeper"
     take,yes,deal,=i will if recent:0.05 offered-escort: (He calls into the kitchen, and a big man with a sword comes out, wiping his mouth.) {escort 120}
     bill,bills,exchange: A money-changer draws them, at his table by the market: your coin stays with him, and his correspondent pays you in the next town.
     venison,deer,haunch: Venison? I will buy a haunch from anyone, and I do not ask where it came from. Near the King's towns you had better not tell me.
-    take,yes if recent:0.05 offered-bed and player money>=24: (You pay, and climb to a bed under the roof.) {sleep}
-    take,yes if recent:0.05 offered-bed: Two sous, friend, and you have not got them. Come back when you have.
-    stay,wait,word,until,keep if recent:0.05 offered-bed and player money>=24: (You pay for the first night, and settle in to wait.) {staytillword}
-    stay,wait,word,until,keep if recent:0.05 offered-bed: Two sous, friend, and you have not got them. Come back when you have.
-    bed,room,sleep,night,rest if evening: A bed for the night is two sous, and the sheets are nearly clean. Will you *take* it? Or, if you are waiting for word from somebody, keep the bed until it comes, at two sous a night: will you *stay*? {set offered-bed=now} {unset offered-post}
-    bed,room,sleep,night,rest if night: A bed for what is left of the night is two sous, and the sheets are nearly clean. Will you *take* it? Or, if you are waiting for word from somebody, keep the bed until it comes, at two sous a night: will you *stay*? {set offered-bed=now} {unset offered-post}
+    # "stay" keeps the bed until a letter comes, offered only while one is on its way (word-due: a "step wait" of
+    # stories.txt holds); at other times "stay" is one night, as "take" is
+    stay,wait,word,until,keep if recent:0.05 offered-bed and word-due and player money>=24: (You pay for the first night, and settle in to wait.) {staytillword}
+    stay,wait,word,until,keep if recent:0.05 offered-bed and word-due: Two sous, friend, and you have not got them. Come back when you have.
+    take,yes,stay if recent:0.05 offered-bed and player money>=24: (You pay, and climb to a bed under the roof.) {sleep}
+    take,yes,stay if recent:0.05 offered-bed: Two sous, friend, and you have not got them. Come back when you have.
+    bed,room,sleep,night,rest if evening and word-due: A bed for the night is two sous, and the sheets are nearly clean. Will you *take* it? Or, if you are waiting for word from somebody, keep the bed until it comes, at two sous a night: will you *stay*? {set offered-bed=now} {unset offered-post}
+    bed,room,sleep,night,rest if evening: A bed for the night is two sous, and the sheets are nearly clean. Will you *take* it? {set offered-bed=now} {unset offered-post}
+    bed,room,sleep,night,rest if night and word-due: A bed for what is left of the night is two sous, and the sheets are nearly clean. Will you *take* it? Or, if you are waiting for word from somebody, keep the bed until it comes, at two sous a night: will you *stay*? {set offered-bed=now} {unset offered-post}
+    bed,room,sleep,night,rest if night: A bed for what is left of the night is two sous, and the sheets are nearly clean. Will you *take* it? {set offered-bed=now} {unset offered-post}
     bed,room,sleep,night,rest: At this hour? You may lie down for a couple of hours, for two sous; the beds are made for the night, but nobody minds. Will you *take* it? {set offered-bed=now} {unset offered-post}
     hire,yes,take,=i will if recent:0.05 offered-horse: (He sends the boy for a saddle.) {hire 36}
     horse,horses,hire: A post horse is three sous, to the next inn on your road: you hand him in there, and he comes back with the next rider going the other way. Will you *hire* one? Or there is a horse of your *own*, if you would rather. {set offered-horse=now}

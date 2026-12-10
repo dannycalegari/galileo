@@ -2884,10 +2884,11 @@ struct Game {
         if (minutes > began) for (auto &p : people.people) { p.actIndex = -2; p.placed = false; p.path.clear(); }
         return why;
     }
-    // ---- a bed kept until word comes (the innkeeper's "stay"): the first night is paid now, two sous at
-    // each night after it (a night is 24 hours from your lying down); you wake at the first news told to you,
-    // at the start of a beat, after fourteen days, or when the money for another night is gone. In the
-    // window the clock moves while the screen is dark (restFor's fade).
+    // ---- a bed kept until word comes (the innkeeper's "stay", offered while a letter is on its way): the
+    // first night is paid now, two sous at each night after it (a night is 24 hours from your lying down); you
+    // wake at the first news told to you, at the start of a beat, after fourteen days, or when the money for
+    // another night is gone. The waking line says how many nights, and what they cost. In the window the
+    // clock moves while the screen is dark (restFor's fade).
     void stayTillWord(int keeper, const std::string &innName) {
         const long night = 24;
         if (money() < night) { say("A bed is two sous, and you have not got them.", 3.5); return; }
@@ -2896,14 +2897,22 @@ struct Game {
         auto act = [this, keeper]() {
             double start = minutes, deadline = start + 14 * 1440, nextPay = start + 1440;
             std::string msg;
+            long nights = 1;
+            auto paid = [&]() {   // "three nights, 6 sous"
+                static const char *words[] = {"no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                                              "eleven", "twelve", "thirteen", "fourteen", "fifteen"};
+                std::string n = nights < 16 ? std::string(words[nights]) : std::to_string(nights);
+                return n + (nights == 1 ? " night, " : " nights, ") + moneyString(nights * night);
+            };
             while (true) {
                 int r = advanceClock(std::min(deadline, nextPay) - minutes, CLK_NEWS | CLK_BEAT);
-                if (r == CLK_BEAT) break;   // a beat simply begins
-                if (r == CLK_NEWS) { msg = "You wake to a knock at the door: word has come. " + clockNews; break; }
-                if (minutes >= deadline - 1e-6) { msg = "Fourteen days, and no word. The innkeeper has begun to look at you."; break; }
-                if (money() < night) { msg = "Your money is gone, and so is the innkeeper's patience: no word has come."; break; }
+                if (r == CLK_BEAT) { msg = "You kept the bed " + paid() + "."; break; }   // a beat begins
+                if (r == CLK_NEWS) { msg = "You wake to a knock at the door, after " + paid() + ": word has come. " + clockNews; break; }
+                if (minutes >= deadline - 1e-6) { msg = "Fourteen days, and no word: " + paid() + ". The innkeeper has begun to look at you."; break; }
+                if (money() < night) { msg = "Your money is gone, and so is the innkeeper's patience: " + paid() + ", and no word has come."; break; }
                 people.player["money"] = std::to_string(money() - night);
                 if (keeper >= 0) { Person &p = people.people[keeper]; p.mem["money"] = std::to_string(std::atol(p.mem["money"].c_str()) + night); }
+                nights++;
                 nextPay += 1440;
             }
             setHp((float)maxHp());

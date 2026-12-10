@@ -9,6 +9,8 @@
 #     main                            (part of the main story: first in the detailed journal while open)
 #     step if CONDITIONS: TEXT
 #     step well if CONDITIONS: TEXT   (or "step badly if": marked + or x in the detailed journal)
+#     step wait if CONDITIONS: TEXT   (a letter is on its way to you while it holds, and comes by itself;
+#                                      "word-due" in the people's lines: the innkeepers offer to keep a bed till it comes)
 #     done if CONDITIONS: TEXT        (several allowed, "done well if" and "done badly if" too:
 #   end                                the first whose conditions hold is how the story ended)
 #
@@ -157,15 +159,15 @@ end
 story summons
   title The summons
   main
-  step if player ch1-over and not player ch2-called: Galileo is waiting for word from Rome, and so are you: Suor Maria Celeste will write as soon as anything comes, in a day or two.
+  step wait if player ch1-over and not player ch2-called: Galileo is waiting for word from Rome, and so are you: Suor Maria Celeste will write as soon as anything comes, in a day or two.
   step if player ch2-called and not player ch2-open: Suor Maria Celeste writes that something has come from Rome for her father, and that the Father Inquisitor brought it himself. She asks you to come to Arcetri.
   step if player ch2-open: The Holy Office has ordered Galileo to Rome, to present himself within the month. He is sixty-eight and ill, there is plague in Tuscany, and winter is coming over the Apennines. He will go, but not yet, if his friends can help it.
   step if player ch2-open and not player ronconi-asked and not player ch2-certificate and not player ch2-over: Three physicians could swear that he is too ill to travel: Dottor Ronconi, at the Annunziata in Florence, is honest.
   step if player ronconi-asked and not player ch2-certificate and not player ch2-over: Dottor Ronconi has promised a certificate, with two colleagues' seals beside his own; Galileo will give it to you, for Fra Clemente.
   step if player ronconi-asked and not arcetri:galileo has-certificate and not player has:certificate and not player ch2-certificate and not player ch2-over: Ronconi goes up to Arcetri tomorrow. Until the three physicians have written it and sealed it, there is nothing to carry.
-  step if player ch2-open and not player ch2-certificate and not player ch2-answered and not player ch2-over: Rome's patience will not last: whatever is done, the Holy Office will answer within about twelve days of its order, and Suor Maria Celeste will write when it does. A physicians' certificate, sent on by Fra Clemente, would bring the answer within two.
+  step wait if player ch2-open and not player ch2-certificate and not player ch2-answered and not player ch2-over: Rome's patience will not last: whatever is done, the Holy Office will answer within about twelve days of its order, and Suor Maria Celeste will write when it does. A physicians' certificate, sent on by Fra Clemente, would bring the answer within two.
   step well if player ch2-certificate: Fra Clemente has sent the physicians' certificate to Rome.
-  step if player ch2-certificate and not player ch2-answered and not player ch2-over: The certificate is on its way to Rome, and the answer will be back in two days or so: Suor Maria Celeste will write when it comes.
+  step wait if player ch2-certificate and not player ch2-answered and not player ch2-over: The certificate is on its way to Rome, and the answer will be back in two days or so: Suor Maria Celeste will write when it comes.
   step if player has-duke-letter-job and not player ch2-duke-letter: The Grand Duke gave you a letter for his ambassador Niccolini, at the Villa Medici in Rome.
   step well if player ch2-duke-letter: Niccolini has the Grand Duke's letter, and will speak to the Pope.
   step if player king-offer-taken: The King of Sweden, at Nuremberg, gave you a letter for Galileo: refuge at Stockholm.
@@ -194,18 +196,18 @@ story trial
   step if player heard-pacheco and not player proof-hand: Cassiano dal Pozzo says the man to read a forger's hand is Francisco Pacheco, painter, and censor of pictures for the Holy Office, at Seville.
   step well if player proof-hand: The hand is Andres Morales's, of Granada, who once cut letters for the Lead Books of the Sacromonte.
   step if player pacheco-knows and not player juanico-free: His son Juanico is kept as a page in Don Rodrigo de Arellano's house at Seville, so that his father will do as he is told.
-  step if player bandolero-help and not player juanico-free: Hamete has promised: tomorrow night Juanico will be out of Don Rodrigo's house and on the road to his mother at Granada. A muleteer from Granada will bring you the boy's note, a day or so after.
+  step wait if player bandolero-help and not player juanico-free: Hamete has promised: tomorrow night Juanico will be out of Don Rodrigo's house and on the road to his mother at Granada. A muleteer from Granada will bring you the boy's note, a day or so after.
   step well if player juanico-free: Juanico is free, and on his way home to his mother in Granada, and he wrote a note for his father.
   step well if player proof-confession: Andres Morales has confessed: Don Luis de Arellano paid him to forge the injunction, with Galileo's signature acknowledging it.
   step well if player proof-commission: You have seen it in Arellano's own words: the paper "made at small cost", to be found in time.
-  step if player ch3-open and not player hearing and not player hearing-due: The first hearing will not wait for ever: a month at most, Castelli says.
+  step wait if player ch3-open and not player hearing and not player hearing-due: The first hearing will not wait for ever: a month at most, Castelli says.
   step if player hearing-warned and not player hearing and not player hide-ok: Niccolini writes that the first examination is the day after tomorrow. Nobody may watch it, he says.
   step if player hearing-due and not player hearing: Niccolini writes that the Holy Office will call Galileo before the Commissary within the week, whatever is found or not found.
   step if player hearing and not player told-riccardi and not player forgery-stopped and not player forgery-produced: The first hearing is over. Within ten days the paper is to be laid before the Congregation: before then the proofs must be in the right hands (two proofs for the Commissary, Cardinal Barberini or the Holy Father; one may move Fra Tommaso).
   step if player hearing and player told-riccardi and not player forgery-stopped and not player forgery-produced: You told Father Riccardi, and he ran to the Spaniards: Don Luis will not wait ten days now. The paper goes before the Congregation at the first chance, in a day or two, and the proofs must be in the right hands before it does (two proofs for the Commissary, Cardinal Barberini or the Holy Father; one may move Fra Tommaso).
   step well if player forgery-stopped: The forgery will never be seen: it has been stopped.
-  step if player hearing and player forgery-stopped and not player sentence-called and not player ch3-over: The forgery is stopped, and the Holy Father has the case. Niccolini will write when the day of the sentence is fixed, not before four days have passed since the first hearing. Until then, every voice that will speak for Galileo still counts.
-  step if player hearing and player forgery-produced and not player forgery-stopped and not player sentence-called and not player ch3-over: The forged paper is before the Congregation. Niccolini will write when the day of the sentence is fixed, four days after the first hearing at the soonest.
+  step wait if player hearing and player forgery-stopped and not player sentence-called and not player ch3-over: The forgery is stopped, and the Holy Father has the case. Niccolini will write when the day of the sentence is fixed, not before four days have passed since the first hearing. Until then, every voice that will speak for Galileo still counts.
+  step wait if player hearing and player forgery-produced and not player forgery-stopped and not player sentence-called and not player ch3-over: The forged paper is before the Congregation. Niccolini will write when the day of the sentence is fixed, four days after the first hearing at the soonest.
   step well if player arellano-exposed: Don Luis de Arellano has been sent home to Madrid.
   step badly if player forgery-produced and not player forgery-stopped: The forged paper has been laid before the Congregation of the Holy Office.
   step if player audience-granted and not player pope-met: His Holiness will see you, at the Quirinal.
@@ -244,8 +246,8 @@ end
 story arcetri
   title The prisoner of Arcetri
   main
-  step if player man-history and not player ch4-called: The sentence is read, and he is to go home: confined to his house, but home. Suor Maria Celeste will write in a day or two to say when he may come, and to ask for you.
-  step if player man-worse and not player ch4-called: The sentence is read, and he is to be kept in Rome, under guard, at the Holy Office's pleasure. Niccolini will write in a day or two: Galileo has asked for you.
+  step wait if player man-history and not player ch4-called: The sentence is read, and he is to go home: confined to his house, but home. Suor Maria Celeste will write in a day or two to say when he may come, and to ask for you.
+  step wait if player man-worse and not player ch4-called: The sentence is read, and he is to be kept in Rome, under guard, at the Holy Office's pleasure. Niccolini will write in a day or two: Galileo has asked for you.
   step if player ch4-called and player man-history and not player ch4-open: Suor Maria Celeste writes that they are letting him come home: confined to the house, but home. He asks for you, at Arcetri.
   step if player ch4-called and player man-worse and not player ch4-open: Niccolini writes that they will not let him go home: he is kept in Rome, under guard, at the Holy Office's pleasure. He asks for you, in Rome.
   step if player ch4-open and not player ch4-briefed and not player celeste-dead: Galileo has sent for you, and you should not be slow: Ronconi writes that Suor Maria Celeste, at San Matteo, is failing, and may have only days.
@@ -256,7 +258,7 @@ story arcetri
   step well if player has:padua-notes and not player ch4-notes: Madonna Zuana Busetto gave you his old notes, from the attic at Padua.
   step well if player ch4-notes: He has his notes, and he is finishing the book.
   step if player ch4-notes and player man-history and not player celeste-dead: Suor Maria Celeste is failing at San Matteo. He would have you near him at Arcetri in these last days, and he may have something for her.
-  step if player ch4-notes and player celeste-dead and not player ch5-called: He has his notes from Padua; Suor Maria Celeste is dead, and he is finishing the book alone. He will send a note when it is nearly done, in a day or two.
+  step wait if player ch4-notes and player celeste-dead and not player ch5-called: He has his notes from Padua; Suor Maria Celeste is dead, and he is finishing the book alone. He will send a note when it is nearly done, in a day or two.
   step if player ch5-called and not player ch5-open: A note in Galileo's large, unsteady hand: "The book is nearly done. Come when you can."
   step if player man-worse and player ch4-briefed and not player has:galileo-letter and not player celeste-letter and not player celeste-dead: Galileo's daughter, Suor Maria Celeste, is ill at San Matteo, in Arcetri, and the Holy Office will not let him go to her.
   step if player has:galileo-letter and not player celeste-letter and not player celeste-dead: Suor Maria Celeste is dying; Ronconi says it may be only days. Galileo gave you a letter for her, at San Matteo in Arcetri.
@@ -279,7 +281,7 @@ story sciences
   step well if player via-louis: Louis Elzevir took it, to sail from Venice for Amsterdam.
   step well if player via-noailles: Monsieur de Noailles took it in his own baggage, for Paris, Diodati and Leiden.
   step well if player via-leiden: You put it into Abraham Elzevir's hands at Leiden yourself.
-  step if player manuscript-sent and not player science-printed and not player science-seized: The manuscript has gone to the Elzevirs, and the press at Leiden is at work. A letter will come from Leiden when the book is printed, in five days or so.
+  step wait if player manuscript-sent and not player science-printed and not player science-seized: The manuscript has gone to the Elzevirs, and the press at Leiden is at work. A letter will come from Leiden when the book is printed, in five days or so.
   step well if player science-printed and not player has-printed-copy: It is printed at Leiden: the first copy waits for you at the Elzevirs'.
   step well if player has:two-new-sciences: You have the first printed copy, for Galileo.
   step if player has:longitude-tables: Galileo gave you his tables of Jupiter's moons, for finding the longitude at sea, for the States of Holland: Blaeu, at Amsterdam, is one of their judges.

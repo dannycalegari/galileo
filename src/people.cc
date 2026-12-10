@@ -1911,6 +1911,7 @@ bool People::loadStories(const std::string &fn) {
             StoryStep st;
             if (rest.rfind("well ", 0) == 0) { st.mark = 1; rest = trim(rest.substr(5)); }
             else if (rest.rfind("badly ", 0) == 0) { st.mark = -1; rest = trim(rest.substr(6)); }
+            if (w == "step" && rest.rfind("wait ", 0) == 0) { st.wait = true; rest = trim(rest.substr(5)); }   // not in the key
             size_t colon = rest.find(": ");
             std::string head = colon == std::string::npos ? "" : rest.substr(0, colon);
             st.text = colon == std::string::npos ? rest : trim(rest.substr(colon + 2));
@@ -1940,6 +1941,13 @@ bool People::loadStories(const std::string &fn) {
         for (auto &s : st.dones) check(s.conds);
     }
     return true;
+}
+
+bool People::wordDue(double minutes) const {
+    for (const Story &st : stories)
+        for (const StoryStep &s : st.steps)
+            if (s.wait && condsHold(s.conds, minutes)) return true;
+    return false;
 }
 
 std::vector<std::pair<int, std::string>> People::journal(double minutes, bool detailed) const {
@@ -3055,6 +3063,7 @@ bool People::holdsRec(const Person &p, const std::string &cond, double minutes, 
         else if (a == "friday") v = fridayAt(minutes);
         else if (a == "lent") v = lentAt(minutes);
         else if (a == "fasting") v = fridayAt(minutes) || lentAt(minutes);   // a fish day: a Friday, or in Lent
+        else if (a == "word-due") { v = wordDue(minutes); if (rec) rec->coarse = false; }   // a letter is on its way to you
         else {
             // KEY, or KEY OP NUMBER
             std::string key = a, op, val;
